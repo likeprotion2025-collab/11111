@@ -1,0 +1,2156 @@
+.<!-- wow.js 動畫 -->
+<!-- ANIMATE.CSS動畫 -->
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>營養師專業形象官網 - 紫桃色系衛教與數據亮點</title>
+
+  <!-- Bootstrap 5, Font Awesome & Animate.css -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <style>
+    /* ========================================================================
+       1. 導覽列與整體基礎樣式（命名空間前綴：.nutri-site-）
+       ======================================================================== */
+    .nutri-site-body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: #261b2d;
+      background-color: #ffffff;
+    }
+
+    .nutri-site-navbar {
+      background-color: rgba(255, 250, 252, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #f0d9e6;
+    }
+
+    .nutri-site-brand {
+      font-weight: 800;
+      color: #7e22ce !important;
+      letter-spacing: 0.03em;
+    }
+
+    /* Animate.css 捲動進場預設隱藏 */
+    .nutri-scroll-anim {
+      opacity: 0;
+    }
+
+    .nutri-scroll-anim.animate__animated {
+      opacity: 1;
+    }
+
+    /* ========================================================================
+       2. Hero Carousel 輪播樣式（命名空間前綴：.nutri-hero-）
+       ======================================================================== */
+    .nutri-hero-section {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .nutri-hero-slide {
+      position: relative;
+      height: 590px;
+      background-color: #24142e;
+      background-size: cover;
+      background-position: right center;
+      background-repeat: no-repeat;
+    }
+
+    .nutri-hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .nutri-overlay-map {
+      background: linear-gradient(
+        90deg,
+        rgba(38, 17, 52, 0.94) 0%,
+        rgba(58, 24, 78, 0.84) 45%,
+        rgba(58, 24, 78, 0.34) 75%,
+        rgba(58, 24, 78, 0.08) 100%
+      );
+    }
+
+    .nutri-overlay-mood {
+      background: linear-gradient(
+        90deg,
+        rgba(58, 18, 36, 0.94) 0%,
+        rgba(86, 26, 52, 0.84) 45%,
+        rgba(86, 26, 52, 0.34) 75%,
+        rgba(86, 26, 52, 0.08) 100%
+      );
+    }
+
+    .nutri-overlay-satiety {
+      background: linear-gradient(
+        90deg,
+        rgba(43, 18, 56, 0.94) 0%,
+        rgba(65, 27, 84, 0.84) 45%,
+        rgba(65, 27, 84, 0.34) 75%,
+        rgba(65, 27, 84, 0.08) 100%
+      );
+    }
+
+    .nutri-overlay-whole {
+      background: linear-gradient(
+        90deg,
+        rgba(64, 21, 41, 0.94) 0%,
+        rgba(92, 31, 59, 0.84) 45%,
+        rgba(92, 31, 59, 0.34) 75%,
+        rgba(92, 31, 59, 0.08) 100%
+      );
+    }
+
+    .nutri-hero-caption {
+      position: relative;
+      left: 0;
+      right: auto;
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+      z-index: 2;
+      max-width: 630px;
+      text-align: left;
+      padding: 0 15px;
+    }
+
+    .nutri-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 16px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.15rem;
+    }
+
+    .nutri-badge-map {
+      background: rgba(192, 132, 252, 0.22);
+      color: #e9d5ff;
+      border: 1px solid rgba(216, 180, 254, 0.45);
+    }
+
+    .nutri-badge-mood {
+      background: rgba(251, 113, 133, 0.22);
+      color: #fecdd3;
+      border: 1px solid rgba(253, 164, 175, 0.45);
+    }
+
+    .nutri-badge-satiety {
+      background: rgba(232, 121, 249, 0.22);
+      color: #f5d0fe;
+      border: 1px solid rgba(240, 171, 252, 0.45);
+    }
+
+    .nutri-badge-whole {
+      background: rgba(244, 114, 182, 0.22);
+      color: #fbcfe8;
+      border: 1px solid rgba(249, 168, 212, 0.45);
+    }
+
+    .nutri-hero-title {
+      font-size: 2.55rem;
+      font-weight: 800;
+      line-height: 1.28;
+      color: #ffffff;
+      margin-bottom: 1.1rem;
+      letter-spacing: 0.01em;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .nutri-accent-map { color: #d8b4fe; }
+    .nutri-accent-mood { color: #fda4af; }
+    .nutri-accent-satiety { color: #f0abfc; }
+    .nutri-accent-whole { color: #f9a8d4; }
+
+    .nutri-hero-desc {
+      font-size: 1.02rem;
+      line-height: 1.78;
+      color: rgba(253, 244, 255, 0.94);
+      margin-bottom: 1.85rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .nutri-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nutri-hero-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .nutri-btn-map {
+      background: linear-gradient(135deg, #9333ea 0%, #7e22ce 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(147, 51, 234, 0.38);
+    }
+
+    .nutri-btn-map:hover {
+      background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(168, 85, 247, 0.48);
+    }
+
+    .nutri-btn-mood {
+      background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.38);
+    }
+
+    .nutri-btn-mood:hover {
+      background: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(251, 113, 133, 0.48);
+    }
+
+    .nutri-btn-satiety {
+      background: linear-gradient(135deg, #c026d3 0%, #a21caf 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(192, 38, 211, 0.38);
+    }
+
+    .nutri-btn-satiety:hover {
+      background: linear-gradient(135deg, #d946ef 0%, #c026d3 100%);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(217, 70, 239, 0.48);
+    }
+
+    .nutri-btn-whole {
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.38);
+    }
+
+    .nutri-btn-whole:hover {
+      background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(244, 114, 182, 0.48);
+    }
+
+    .nutri-btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .nutri-btn-ghost:hover {
+      background: #ffffff;
+      color: #3b0764;
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .nutri-hero-control {
+      width: 5%;
+      z-index: 3;
+      opacity: 0.82;
+      transition: opacity 0.2s ease;
+    }
+
+    .nutri-hero-control:hover { opacity: 1; }
+
+    .nutri-control-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(36, 16, 48, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nutri-hero-control:hover .nutri-control-circle {
+      background: #ffffff;
+      color: #581c87;
+      transform: scale(1.06);
+    }
+
+    .nutri-hero-indicators { z-index: 3; }
+
+    .nutri-hero-indicators [data-bs-target] {
+      width: 26px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.45);
+      transition: all 0.25s ease;
+    }
+
+    .nutri-hero-indicators .active {
+      width: 40px;
+      background-color: #f9a8d4;
+    }
+
+    /* ========================================================================
+       3. Counter-Up2 數據統計區塊樣式
+       ======================================================================== */
+    .nutri-stats-section {
+      background-color: #fdf6fa;
+      padding: 72px 0;
+    }
+
+    .nutri-stat-heading {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #2e1065;
+      margin-bottom: 8px;
+    }
+
+    .nutri-stat-sub {
+      color: #6b5b7b;
+      margin-bottom: 36px;
+    }
+
+    .nutri-stat-card {
+      background-color: #ffffff;
+      border: 1px solid #f2d9e8;
+      border-radius: 16px;
+      padding: 28px 18px;
+      height: 100%;
+      box-shadow: 0 6px 18px rgba(126, 34, 206, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nutri-stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(219, 39, 119, 0.12);
+    }
+
+    .nutri-stat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .nutri-icon-purple { background-color: #f3e8ff; color: #7e22ce; }
+    .nutri-icon-peach { background-color: #ffe4e6; color: #e11d48; }
+    .nutri-icon-orchid { background-color: #fae8ff; color: #a21caf; }
+    .nutri-icon-rose { background-color: #fce7f3; color: #db2777; }
+
+    .nutri-counter-row {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 2px;
+      font-size: 2.35rem;
+      font-weight: 800;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .counter {
+      color: #7e22ce;
+    }
+
+    .counter:not(.is-visible) {
+      visibility: hidden;
+    }
+
+    .nutri-stat-unit {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #6b5b7b;
+    }
+
+    .nutri-stat-title {
+      margin-top: 10px;
+      margin-bottom: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #52465e;
+    }
+
+    /* ========================================================================
+       4. 營養師精神標語區塊樣式
+       ======================================================================== */
+    .nutri-spirit-section {
+      padding: 72px 0;
+      background-color: #faf5ff;
+      border-top: 1px solid #efe0fa;
+      border-bottom: 1px solid #efe0fa;
+    }
+
+    .nutri-spirit-card {
+      background-color: #ffffff;
+      border: 1px solid #edd9fa;
+      border-radius: 16px;
+      padding: 32px 24px;
+      height: 100%;
+      box-shadow: 0 6px 18px rgba(126, 34, 206, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nutri-spirit-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(126, 34, 206, 0.1);
+    }
+
+    .nutri-spirit-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+    }
+
+    .nutri-spirit-icon-purple { background-color: #f3e8ff; color: #7e22ce; }
+    .nutri-spirit-icon-peach { background-color: #ffe4e6; color: #e11d48; }
+    .nutri-spirit-icon-pink { background-color: #fce7f3; color: #db2777; }
+
+    .nutri-spirit-heading {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .nutri-spirit-heading-purple { color: #6b21a8; }
+    .nutri-spirit-heading-peach { color: #be123c; }
+    .nutri-spirit-heading-pink { color: #be185d; }
+
+    .nutri-spirit-copy {
+      font-size: 0.96rem;
+      line-height: 1.82;
+      color: #52465e;
+      margin-bottom: 0;
+      text-align: left;
+    }
+
+    /* ========================================================================
+       5. 經營理念區塊樣式（#s06）
+       ======================================================================== */
+    .nutri-s06-section {
+      background-color: #ffffff;
+      border-top: 1px solid #f2d9e8;
+      border-bottom: 1px solid #f2d9e8;
+    }
+
+    .nutri-s06-photo-col {
+      min-height: 620px;
+      overflow: hidden;
+      background-color: #fdf6fa;
+    }
+
+    .nutri-s06-big-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 620px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .nutri-s06-content {
+      padding: 56px 48px;
+      width: 100%;
+    }
+
+    .nutri-s06-eyebrow {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #db2777;
+      margin-bottom: 8px;
+    }
+
+    .nutri-s06-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #261b2d;
+      margin-bottom: 22px;
+    }
+
+    .nutri-s06-copy {
+      font-size: 0.96rem;
+      line-height: 1.85;
+      color: #4a3b5c;
+      margin-bottom: 18px;
+    }
+
+    .nutri-s06-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background-color: #7e22ce;
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nutri-s06-btn:hover {
+      background-color: #db2777;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .nutri-s06-subcard {
+      background-color: #fdf6fa;
+      border: 1px solid #f5e1ec;
+      border-radius: 14px;
+      padding: 20px;
+      height: 100%;
+    }
+
+    .nutri-s06-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #e879f9;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .nutri-s06-subhead {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #261b2d;
+      margin-bottom: 8px;
+    }
+
+    .nutri-s06-subtext {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #52465e;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 991.98px) {
+      .nutri-s06-photo-col,
+      .nutri-s06-big-img {
+        min-height: 360px;
+        height: 360px;
+      }
+
+      .nutri-s06-content {
+        padding: 36px 24px;
+      }
+    }
+
+    /* ========================================================================
+       6. 團隊介紹區塊樣式（#s07）
+       ======================================================================== */
+    .nutri-team-section {
+      background: linear-gradient(180deg, #fdf4f9 0%, #f9eef7 100%);
+      border-top: 1px solid #f2d9e8;
+      border-bottom: 1px solid #f2d9e8;
+    }
+
+    .nutri-team-heading {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: #3b0764;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .nutri-team-subline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #8b5cf6;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nutri-team-subline::before,
+    .nutri-team-subline::after {
+      content: "";
+      width: 56px;
+      height: 1px;
+      background-color: #d8b4fe;
+    }
+
+    .nutri-team-card {
+      background-color: #ffffff;
+      border: 1px solid #f3d5e6;
+      border-radius: 18px;
+      padding: 20px;
+      height: 100%;
+      box-shadow: 0 10px 24px rgba(126, 34, 206, 0.08);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nutri-team-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(219, 39, 119, 0.14);
+    }
+
+    .nutri-team-img-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      background-color: #f3e8ff;
+    }
+
+    .nutri-team-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .nutri-team-name {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #1f1629;
+      margin-bottom: 10px;
+    }
+
+    .nutri-team-role {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #db2777;
+      margin-bottom: 10px;
+    }
+
+    .nutri-team-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px 0;
+    }
+
+    .nutri-team-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #2e1f3d;
+      line-height: 1.85;
+    }
+
+    .nutri-team-list i {
+      color: #db2777;
+      font-size: 0.9rem;
+      width: 16px;
+      text-align: center;
+    }
+
+    .nutri-team-link {
+      margin-top: auto;
+      align-self: flex-end;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #1f1629;
+      text-decoration: none;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nutri-team-link:hover {
+      color: #db2777;
+      transform: translateX(3px);
+    }
+
+    /* ========================================================================
+       7. 課程方案說明區塊樣式（#s08 & #s09）
+       ======================================================================== */
+    .nutri-plan-section {
+      background-color: #ffffff;
+      border-top: 1px solid #f2d9e8;
+      border-bottom: 1px solid #f2d9e8;
+    }
+
+    .nutri-plan-dt {
+      font-weight: 800;
+      color: #3b0764;
+      margin-bottom: 14px;
+    }
+
+    .nutri-plan-dd {
+      color: #4a3b5c;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .nutri-plan-nested-dt {
+      font-weight: 700;
+      color: #be185d;
+      margin-bottom: 6px;
+    }
+
+    .nutri-plan-nested-dd {
+      color: #52465e;
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+
+    .nutri-plan-img-box {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #f2d9e8;
+      background-color: #fdf6fa;
+      box-shadow: 0 10px 24px rgba(126, 34, 206, 0.08);
+    }
+
+    .nutri-plan-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nutri-course-pro-section {
+      background-color: #fdf6fa;
+      border-top: 1px solid #f2d9e8;
+      border-bottom: 1px solid #f2d9e8;
+    }
+
+    .nutri-course-pro-card {
+      background-color: #ffffff;
+      border: 1px solid #f2d9e8;
+      border-radius: 18px;
+      padding: 28px;
+      height: 100%;
+      box-shadow: 0 10px 24px rgba(126, 34, 206, 0.06);
+    }
+
+    .nutri-course-pro-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #3b0764;
+      border-bottom: 2px solid #f3d5e6;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .nutri-course-pro-dl dt {
+      color: #7e22ce;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .nutri-course-pro-dl dd {
+      color: #4a3b5c;
+      margin-bottom: 12px;
+    }
+
+    .nutri-course-pro-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .nutri-course-pro-list li::before {
+      content: "● ";
+      color: #db2777;
+    }
+
+    .nutri-course-price-box {
+      background-color: #faf5ff;
+      border: 1px solid #e9d5ff;
+      border-radius: 14px;
+      padding: 18px 22px;
+    }
+
+    .nutri-course-price-num {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #db2777;
+    }
+
+    .nutri-course-price-num span {
+      font-size: 1rem;
+      color: #4a3b5c;
+    }
+
+    .nutri-course-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 22px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #9333ea 0%, #db2777 100%);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nutri-course-cta-btn:hover {
+      color: #ffffff;
+      opacity: 0.92;
+    }
+
+    .nutri-course-visual-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 460px;
+      border-radius: 18px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 32px;
+    }
+
+    .nutri-course-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(36, 16, 48, 0.25) 0%, rgba(36, 16, 48, 0.88) 100%);
+    }
+
+    .nutri-course-visual-content {
+      position: relative;
+      z-index: 1;
+      color: #ffffff;
+    }
+
+    .nutri-course-visual-sub {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      color: #f9a8d4;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .nutri-course-visual-heading {
+      font-size: 1.85rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .nutri-course-visual-desc {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.95rem;
+    }
+
+    /* ========================================================================
+       8. 互動衛教速查區塊（#nutritionTopicsSection）
+       ======================================================================== */
+    .nutri-topics-section {
+      background-color: #faf5ff;
+      border-top: 1px solid #efe0fa;
+      border-bottom: 1px solid #efe0fa;
+    }
+
+    /* ========================================================================
+       9. 地圖與課程諮詢區塊（#s09-contact）
+       ======================================================================== */
+    .nutri-consult-card {
+      background-color: #ffffff;
+      border: 1px solid #f2d9e8;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(126, 34, 206, 0.08);
+    }
+
+    .nutri-consult-title {
+      color: #3b0764;
+    }
+
+    .nutri-consult-card .form-label {
+      color: #6b21a8;
+      font-weight: 700;
+    }
+
+    .nutri-consult-card .form-control,
+    .nutri-consult-card .form-select {
+      border-color: #e9d5ff;
+      border-radius: 10px;
+    }
+
+    .nutri-consult-card .form-control:focus,
+    .nutri-consult-card .form-select:focus {
+      border-color: #db2777;
+      box-shadow: 0 0 0 0.2rem rgba(219, 39, 119, 0.16);
+    }
+
+    .nutri-consult-btn {
+      background: linear-gradient(135deg, #9333ea 0%, #db2777 100%);
+      border: none;
+      border-radius: 12px;
+    }
+
+    .nutri-consult-btn:hover {
+      opacity: 0.92;
+    }
+
+    /* ========================================================================
+       10. 徵才區塊樣式（#s10-careers 加入我們・課程規劃經理）
+       ======================================================================== */
+    .nutri-career-section {
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid #f2d9e8;
+    }
+
+    .nutri-career-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+
+    .nutri-career-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(59, 7, 100, 0.84) 0%,
+        rgba(131, 24, 67, 0.82) 100%
+      );
+      z-index: 1;
+    }
+
+    .nutri-career-card {
+      background-color: rgba(255, 255, 255, 0.96);
+      border: 1px solid #f3d5e6;
+      border-radius: 20px;
+      box-shadow: 0 16px 36px rgba(36, 16, 48, 0.25);
+    }
+
+    .nutri-career-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background-color: #fae8ff;
+      color: #7e22ce;
+      border: 1px solid #e9d5ff;
+    }
+
+    .nutri-career-title {
+      font-weight: 900;
+      color: #2e1065;
+    }
+
+    .nutri-career-subtitle {
+      color: #52465e;
+      font-size: 0.98rem;
+    }
+
+    .nutri-career-box {
+      background-color: #fdf6fa;
+      border: 1px solid #f2d9e8;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .nutri-career-list {
+      list-style: none;
+      padding-left: 0;
+      color: #3b2d4a;
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+
+    .nutri-career-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .nutri-career-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #db2777;
+      font-weight: 800;
+    }
+
+    /* ========================================================================
+       11. 友站連結區塊樣式（#s11-links）
+       ======================================================================== */
+    .nutri-links-section {
+      background-color: #faf5ff;
+      border-top: 1px solid #efe0fa;
+    }
+
+    .nutri-links-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background-color: #f3e8ff;
+      color: #7e22ce;
+      border: 1px solid #e9d5ff;
+    }
+
+    .nutri-links-heading {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #3b0764;
+    }
+
+    .nutri-links-sub {
+      color: #6b5b7b;
+      font-size: 0.95rem;
+    }
+
+    .nutri-link-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background-color: #ffffff;
+      border: 1px solid #f2d9e8;
+      border-radius: 16px;
+      padding: 20px 18px;
+      height: 100%;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(126, 34, 206, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nutri-link-card:hover {
+      transform: translateY(-4px);
+      border-color: #db2777;
+      box-shadow: 0 12px 24px rgba(219, 39, 119, 0.12);
+    }
+
+    .nutri-link-icon {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .nutri-link-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .nutri-link-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #2e1065;
+      margin-bottom: 6px;
+    }
+
+    .nutri-link-card:hover .nutri-link-title {
+      color: #db2777;
+    }
+
+    .nutri-link-desc {
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: #52465e;
+      margin-bottom: 0;
+    }
+
+    .nutri-link-arrow {
+      color: #a855f7;
+      font-size: 0.85rem;
+      margin-top: 2px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .nutri-link-card:hover .nutri-link-arrow {
+      color: #db2777;
+      transform: translate(2px, -2px);
+    }
+
+    /* ========================================================================
+       12. 頁尾與 RWD 響應式設計
+       ======================================================================== */
+    .nutri-site-footer {
+      background-color: #fdf6fa;
+      border-top: 1px solid #f2d9e8;
+      color: #52465e;
+      padding: 24px 0;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 991.98px) {
+      .nutri-hero-slide { height: 540px; }
+      .nutri-hero-caption { max-width: 520px; }
+      .nutri-hero-title { font-size: 2.05rem; }
+
+      .nutri-overlay-map,
+      .nutri-overlay-mood,
+      .nutri-overlay-satiety,
+      .nutri-overlay-whole {
+        background: linear-gradient(
+          90deg,
+          rgba(38, 17, 52, 0.92) 0%,
+          rgba(38, 17, 52, 0.78) 65%,
+          rgba(38, 17, 52, 0.42) 100%
+        );
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .nutri-hero-slide {
+        height: 550px;
+        background-position: center center;
+      }
+
+      .nutri-overlay-map,
+      .nutri-overlay-mood,
+      .nutri-overlay-satiety,
+      .nutri-overlay-whole {
+        background: linear-gradient(
+          180deg,
+          rgba(38, 17, 52, 0.86) 0%,
+          rgba(38, 17, 52, 0.95) 100%
+        );
+      }
+
+      .nutri-hero-caption {
+        max-width: 100%;
+        padding: 0 20px;
+      }
+
+      .nutri-hero-badge {
+        font-size: 0.82rem;
+        padding: 6px 14px;
+        margin-bottom: 0.85rem;
+      }
+
+      .nutri-hero-title {
+        font-size: 1.65rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .nutri-hero-desc {
+        font-size: 0.94rem;
+        line-height: 1.65;
+        margin-bottom: 1.35rem;
+      }
+
+      .nutri-hero-btn {
+        padding: 11px 20px;
+        font-size: 0.92rem;
+        width: 100%;
+      }
+
+      .nutri-hero-control { display: none; }
+      .nutri-counter-row { font-size: 1.85rem; }
+      .nutri-stat-title { font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body class="nutri-site-body">
+
+  <!-- 頂部導覽列 -->
+  <nav class="navbar navbar-expand-lg sticky-top nutri-site-navbar">
+    <div class="container">
+      <a class="navbar-brand nutri-site-brand animate__animated animate__fadeInLeft" href="#">
+        <i class="fa-solid fa-leaf me-2"></i>營養師日常食養誌
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nutriNav" aria-controls="nutriNav" aria-expanded="false" aria-label="切換選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nutriNav">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#nutritionHeroSection">精選指南</a></li>
+          <li class="nav-item"><a class="nav-link" href="#nutritionStatsSection">服務數據</a></li>
+          <li class="nav-item"><a class="nav-link" href="#nutritionSpiritSection">食養精神</a></li>
+          <li class="nav-item"><a class="nav-link" href="#s08">課程方案</a></li>
+          <li class="nav-item"><a class="nav-link" href="#nutritionTopicsSection">衛教重點</a></li>
+          <li class="nav-item"><a class="nav-link" href="#s10-careers">加入我們</a></li>
+          <li class="nav-item"><a class="nav-link" href="#s11-links">友站連結</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== 區塊一：Hero Carousel 輪播 ==================== -->
+  <section id="nutritionHeroSection" class="nutri-hero-section">
+    <div id="nutritionCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6000">
+
+      <!-- 輪播指示器 -->
+      <div class="carousel-indicators nutri-hero-indicators">
+        <button type="button" data-bs-target="#nutritionCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="第一張：全身食物地圖"></button>
+        <button type="button" data-bs-target="#nutritionCarousel" data-bs-slide-to="1" aria-label="第二張：趕跑壞心情7種食物"></button>
+        <button type="button" data-bs-target="#nutritionCarousel" data-bs-slide-to="2" aria-label="第三張：10大高飽足感食物清單"></button>
+        <button type="button" data-bs-target="#nutritionCarousel" data-bs-slide-to="3" aria-label="第四張：原型食材均衡飲食"></button>
+      </div>
+
+      <!-- 幻燈片內容 -->
+      <div class="carousel-inner">
+
+        <!-- 第一張：全身食物地圖 -->
+        <div class="carousel-item active nutri-hero-slide" style="background-image: url('1.png');">
+          <div class="nutri-hero-overlay nutri-overlay-map"></div>
+          <div class="container h-100">
+            <div class="carousel-caption nutri-hero-caption">
+              <span class="nutri-hero-badge nutri-badge-map animate__animated animate__fadeInDown">
+                <i class="fa-solid fa-map-pin me-2"></i>全身食物地圖・從頭到腳顧得好
+              </span>
+              <h1 class="nutri-hero-title animate__animated animate__fadeInLeft">
+                一張看懂<span class="nutri-accent-map">全身食物地圖</span><br>
+                堅果護腦、蕃薯護眼、黃豆護心
+              </h1>
+              <p class="nutri-hero-desc animate__animated animate__fadeInUp">
+                護腦堅果、護眼蕃薯、護髮黑芝麻、護肺番茄、護腎黑豆、護心黃豆、護膚南瓜、護胃高麗菜、護腿香蕉與護指甲牡蠣，從頭到腳對應不同保養需求。營養師帶你把天然食材融入日常三餐，用科學飲食陪你穩穩顧好全身健康。
+              </p>
+              <div class="nutri-hero-actions animate__animated animate__fadeInUp">
+                <a href="#nutritionTopicsSection" class="nutri-hero-btn nutri-btn-map">
+                  <i class="fa-solid fa-compass me-2"></i>探索食物地圖
+                </a>
+                <a href="#nutritionStatsSection" class="nutri-hero-btn nutri-btn-ghost">
+                  <i class="fa-solid fa-chart-line me-2"></i>查看服務數據
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 第二張：趕跑壞心情7種食物 -->
+        <div class="carousel-item nutri-hero-slide" style="background-image: url('22.jpg');">
+          <div class="nutri-hero-overlay nutri-overlay-mood"></div>
+          <div class="container h-100">
+            <div class="carousel-caption nutri-hero-caption">
+              <span class="nutri-hero-badge nutri-badge-mood">
+                <i class="fa-solid fa-face-smile me-2"></i>憂鬱、焦慮、失眠纏身？飲食來幫忙
+              </span>
+              <h2 class="nutri-hero-title">
+                吃對<span class="nutri-accent-mood">好心情食物</span><br>
+                趕跑焦慮、低落與睡不好的夜晚
+              </h2>
+              <p class="nutri-hero-desc">
+                彙整五穀雜糧、堅果種子類、豆類及其製品、乳製品、蛋類、藻類，以及適量蜂蜜與巧克力，從日常飲食補足安定身心的關鍵營養素。跟著營養師這樣吃，讓情緒與睡眠節奏慢慢回到舒服的平衡。
+              </p>
+              <div class="nutri-hero-actions">
+                <a href="#nutritionTopicsSection" class="nutri-hero-btn nutri-btn-mood">
+                  <i class="fa-solid fa-seedling me-2"></i>查看好心情食材
+                </a>
+                <a href="#nutritionStatsSection" class="nutri-hero-btn nutri-btn-ghost">
+                  <i class="fa-solid fa-moon me-2"></i>好眠飲食重點
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 第三張：10大高飽足感食物清單 -->
+        <div class="carousel-item nutri-hero-slide" style="background-image: url('77.jpg');">
+          <div class="nutri-hero-overlay nutri-overlay-satiety"></div>
+          <div class="container h-100">
+            <div class="carousel-caption nutri-hero-caption">
+              <span class="nutri-hero-badge nutri-badge-satiety">
+                <i class="fa-solid fa-utensils me-2"></i>減肥不挨餓！10大高飽足感食物清單
+              </span>
+              <h2 class="nutri-hero-title">
+                挑對<span class="nutri-accent-satiety">高飽足感食物</span><br>
+                馬鈴薯、魚類、燕麥吃飽不挨餓
+              </h2>
+              <p class="nutri-hero-desc">
+                馬鈴薯、魚類、燕麥、橘子、蘋果、糙米、牛肉、雞蛋、原味爆米花與豆類，兼顧膳食纖維、水分、果膠與優質蛋白質，讓你吃得有飽足感又不怕亂吃零食。營養師教你聰明搭配三餐份量，體態管理更輕鬆持久。
+              </p>
+              <div class="nutri-hero-actions">
+                <a href="#nutritionTopicsSection" class="nutri-hero-btn nutri-btn-satiety">
+                  <i class="fa-solid fa-list-check me-2"></i>看10大飽足清單
+                </a>
+                <a href="#nutritionStatsSection" class="nutri-hero-btn nutri-btn-ghost">
+                  <i class="fa-solid fa-apple-whole me-2"></i>飲食調整成效
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 第四張：原型食材均衡飲食 -->
+        <div class="carousel-item nutri-hero-slide" style="background-image: url('3.jpg');">
+          <div class="nutri-hero-overlay nutri-overlay-whole"></div>
+          <div class="container h-100">
+            <div class="carousel-caption nutri-hero-caption">
+              <span class="nutri-hero-badge nutri-badge-whole">
+                <i class="fa-solid fa-heart me-2"></i>營養師日常衛教・原型食材均衡餐盤
+              </span>
+              <h2 class="nutri-hero-title">
+                回到<span class="nutri-accent-whole">原型食物餐盤</span><br>
+                用新鮮食材養出穩定好體質
+              </h2>
+              <p class="nutri-hero-desc">
+                把根莖瓜果、深色蔬菜、蛋豆魚肉與天然油脂放回餐桌，減少過度加工負擔。營養師依你的生活作息與健康目標提供實用飲食建議，讓你無論外食或自煮都能安心吃、健康吃。
+              </p>
+              <div class="nutri-hero-actions">
+                <a href="#nutritionTopicsSection" class="nutri-hero-btn nutri-btn-whole">
+                  <i class="fa-solid fa-calendar-check me-2"></i>查看衛教重點
+                </a>
+                <a href="#nutritionStatsSection" class="nutri-hero-btn nutri-btn-ghost">
+                  <i class="fa-solid fa-book-open me-2"></i>更多營養數據
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 左右切換控制按鈕 -->
+      <button class="carousel-control-prev nutri-hero-control" type="button" data-bs-target="#nutritionCarousel" data-bs-slide="prev">
+        <span class="nutri-control-circle" aria-hidden="true">
+          <i class="fa-solid fa-chevron-left"></i>
+        </span>
+        <span class="visually-hidden">上一張</span>
+      </button>
+      <button class="carousel-control-next nutri-hero-control" type="button" data-bs-target="#nutritionCarousel" data-bs-slide="next">
+        <span class="nutri-control-circle" aria-hidden="true">
+          <i class="fa-solid fa-chevron-right"></i>
+        </span>
+        <span class="visually-hidden">下一張</span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- ==================== 區塊二：Counter-Up2 數據統計 ==================== -->
+  <section id="nutritionStatsSection" class="nutri-stats-section">
+    <div class="container">
+      <div class="text-center nutri-scroll-anim" data-anim="animate__fadeInUp">
+        <h2 class="nutri-stat-heading">營養衛教與飲食陪伴實績</h2>
+        <p class="nutri-stat-sub">往下捲動至此區塊，數字會自動觸發跳動動畫</p>
+      </div>
+
+      <div class="row g-4 text-center">
+        <div class="col-6 col-lg-3">
+          <div class="nutri-stat-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-stat-icon nutri-icon-purple">
+              <i class="fa-solid fa-user-doctor"></i>
+            </div>
+            <div class="nutri-counter-row">
+              <span class="counter" data-decimals="0">1,280</span>
+              <span class="nutri-stat-unit">+</span>
+            </div>
+            <p class="nutri-stat-title">累計營養諮詢人次</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="nutri-stat-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-stat-icon nutri-icon-peach">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div class="nutri-counter-row">
+              <span class="counter" data-decimals="0">85</span>
+              <span class="nutri-stat-unit">篇</span>
+            </div>
+            <p class="nutri-stat-title">好眠與原型衛教專欄</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="nutri-stat-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-stat-icon nutri-icon-orchid">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <div class="nutri-counter-row">
+              <span class="counter" data-decimals="0">240</span>
+              <span class="nutri-stat-unit">組</span>
+            </div>
+            <p class="nutri-stat-title">高飽足外食與自煮餐盤</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="nutri-stat-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-stat-icon nutri-icon-rose">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div class="nutri-counter-row">
+              <span class="counter" data-decimals="1">98.5</span>
+              <span class="nutri-stat-unit">%</span>
+            </div>
+            <p class="nutri-stat-title">日常飲食執行滿意度</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 區塊三：營養師精神標語（三欄） ==================== -->
+  <section id="nutritionSpiritSection" class="nutri-spirit-section">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-md-4 text-center">
+          <div class="nutri-spirit-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-spirit-icon nutri-spirit-icon-purple">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div class="nutri-spirit-heading nutri-spirit-heading-purple">實證營養・科學食養</div>
+            <p class="nutri-spirit-copy">
+              以臨床營養學與最新飲食科學為基礎，把看似複雜的營養素與食物搭配，轉化成看得懂、做得到的日常指南。從原型食材、情緒舒壓到體態管理，陪伴你在每一餐中建立穩固的健康根基，讓身體慢慢回到舒服平衡的狀態，用科學飲食照顧自己與家人每一天的真實需要。
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4 text-center">
+          <div class="nutri-spirit-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-spirit-icon nutri-spirit-icon-peach">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div class="nutri-spirit-heading nutri-spirit-heading-peach">貼心陪伴・量身飲食</div>
+            <p class="nutri-spirit-copy">
+              每個人生活作息、外食頻率與身體狀況都不一樣，健康飲食不該只有死板規範或痛苦忌口。透過細膩傾聽與生活化調整，幫你找出真正適合自己的餐盤比例與備餐節奏，無論忙碌上班族或自己下廚，都能輕鬆堅持下去，讓營養照護自然融入日常三餐。
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4 text-center">
+          <div class="nutri-spirit-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-spirit-icon nutri-spirit-icon-pink">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <div class="nutri-spirit-heading nutri-spirit-heading-pink">日常落實・長久健康</div>
+            <p class="nutri-spirit-copy">
+              真正的健康不是一時衝刺，而是每天願意為自己多挑一口好食材的累積。結合全身食物地圖、高飽足搭配與均衡餐盤觀念，帶你從生活小細節穩穩踏出每一步，減少飲食焦慮與負擔，把好習慣留在生活裡，陪你走得更遠、更安心、更有活力。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 區塊四：經營理念（#s06 左大圖＋右文案與重點） ==================== -->
+  <section id="s06" class="nutri-s06-section">
+    <div class="container-fluid px-0">
+      <div class="row g-0 align-items-stretch">
+
+        <!-- 左側滿高大圖 -->
+        <div class="col-lg-6 nutri-s06-photo-col nutri-scroll-anim" data-anim="animate__fadeInLeft">
+          <img
+            src="OIP_2.webp"
+            alt="營養師食養理念大圖"
+            class="nutri-s06-big-img"
+          >
+        </div>
+
+        <!-- 右側文案、按鈕與 01 / 02 重點 -->
+        <div class="col-lg-6 d-flex align-items-center nutri-scroll-anim" data-anim="animate__fadeInRight">
+          <div class="nutri-s06-content">
+            <span class="nutri-s06-eyebrow">OUR PHILOSOPHY</span>
+            <h2 class="nutri-s06-title">食養與專業</h2>
+
+            <p class="nutri-s06-copy">
+              營養不只是知識的傳遞，更是陪伴每一個人認識身體、建立安心飲食節奏的過程。我們秉持「科學營養、用心陪伴、日常落實」的核心理念，把專業營養觀念轉化成看得懂、做得到的日常三餐，無論外食或自煮，都能在舒服不焦慮的節奏裡照顧好自己。
+            </p>
+
+            <p class="nutri-s06-copy">
+              面對忙碌的生活與多變的飲食環境，我們持續整理實用的原型食材搭配與高飽足餐盤建議，讓營養不再只是書本上的名詞，而是能真正走進日常餐桌的力量。以照顧身心平衡為核心，陪伴每一步穩穩累積，讓每一餐都成為健康的好起點。
+            </p>
+
+            <div class="mb-4">
+              <a href="#nutritionTopicsSection" class="nutri-s06-btn">
+                探索更多 <i class="fa-solid fa-arrow-right ms-2"></i>
+              </a>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="nutri-s06-subcard">
+                  <div class="nutri-s06-num">01</div>
+                  <div class="nutri-s06-subhead">專業引領・用心陪伴</div>
+                  <p class="nutri-s06-subtext">
+                    我們相信好的飲食來自專業與關懷的結合，透過清楚易懂的營養搭配，陪你建立穩定的日常飲食習慣。
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-sm-6">
+                <div class="nutri-s06-subcard">
+                  <div class="nutri-s06-num">02</div>
+                  <div class="nutri-s06-subhead">科學食養・持續落實</div>
+                  <p class="nutri-s06-subtext">
+                    飲食需要循序漸進，我們將原型食材、高飽足與好眠營養整理成生活化指南，讓健康自然融入每一天。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 區塊五：團隊介紹（#s07 六人兩排・每排 3 人） ==================== -->
+  <section id="s07" class="nutri-team-section py-5">
+    <div class="container">
+      <div class="text-center mb-5 nutri-scroll-anim" data-anim="animate__fadeInUp">
+        <h2 class="nutri-team-heading">團隊介紹</h2>
+        <div class="nutri-team-subline">
+          <span class="nutri-team-subtext">✦ 專業營養師陣容 ✦</span>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- 成員 1 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="nutri-team-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-team-img-box">
+              <img src="1.jpg" alt="劉 營養師" class="nutri-team-img">
+            </div>
+            <h3 class="nutri-team-name">劉 營養師</h3>
+            <div class="nutri-team-role">專業領域</div>
+            <ul class="nutri-team-list">
+              <li><i class="fa-solid fa-feather-pointed"></i>體態管理</li>
+              <li><i class="fa-solid fa-heart"></i>臨床營養指導</li>
+              <li><i class="fa-solid fa-star-of-life"></i>抗老化飲食規劃</li>
+            </ul>
+            <a href="#nutritionTopicsSection" class="nutri-team-link">
+              了解更多 <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 成員 2 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="nutri-team-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-team-img-box">
+              <img src="3.webp" alt="KIM BUM 營養師" class="nutri-team-img">
+            </div>
+            <h3 class="nutri-team-name">KIM BUM 營養師</h3>
+            <div class="nutri-team-role">專業領域</div>
+            <ul class="nutri-team-list">
+              <li><i class="fa-solid fa-feather-pointed"></i>運動營養學</li>
+              <li><i class="fa-solid fa-heart"></i>膳食計畫設計</li>
+              <li><i class="fa-solid fa-star-of-life"></i>團體膳食管理</li>
+            </ul>
+            <a href="#nutritionTopicsSection" class="nutri-team-link">
+              了解更多 <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 成員 3 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="nutri-team-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-team-img-box">
+              <img src="2.jpg" alt="金汎 營養師" class="nutri-team-img">
+            </div>
+            <h3 class="nutri-team-name">金汎 營養師</h3>
+            <div class="nutri-team-role">專業領域</div>
+            <ul class="nutri-team-list">
+              <li><i class="fa-solid fa-feather-pointed"></i>慢性病飲食調理</li>
+              <li><i class="fa-solid fa-heart"></i>全齡營養諮詢</li>
+              <li><i class="fa-solid fa-star-of-life"></i>保健食品應用</li>
+            </ul>
+            <a href="#nutritionTopicsSection" class="nutri-team-link">
+              了解更多 <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 成員 4 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="nutri-team-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-team-img-box">
+              <img src="OIP.webp" alt="玲玲 營養師" class="nutri-team-img">
+            </div>
+            <h3 class="nutri-team-name">玲玲 營養師</h3>
+            <div class="nutri-team-role">專業領域</div>
+            <ul class="nutri-team-list">
+              <li><i class="fa-solid fa-feather-pointed"></i>食品衛生與安全</li>
+              <li><i class="fa-solid fa-heart"></i>外食高飽足搭配</li>
+              <li><i class="fa-solid fa-star-of-life"></i>腸胃與好眠調理</li>
+            </ul>
+            <a href="#nutritionTopicsSection" class="nutri-team-link">
+              了解更多 <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 成員 5 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="nutri-team-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-team-img-box">
+              <img src="11.webp" alt="Ling 營養師" class="nutri-team-img">
+            </div>
+            <h3 class="nutri-team-name">Ling 營養師</h3>
+            <div class="nutri-team-role">專業領域</div>
+            <ul class="nutri-team-list">
+              <li><i class="fa-solid fa-feather-pointed"></i>壓力與好眠飲食調理</li>
+              <li><i class="fa-solid fa-heart"></i>婦幼與備孕營養照護</li>
+              <li><i class="fa-solid fa-star-of-life"></i>植物性飲食與微營養素平衡</li>
+            </ul>
+            <a href="#nutritionTopicsSection" class="nutri-team-link">
+              了解更多 <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 成員 6 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="nutri-team-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-team-img-box">
+              <img src="9.jpg" alt="lingling 營養師" class="nutri-team-img">
+            </div>
+            <h3 class="nutri-team-name">lingling 營養師</h3>
+            <div class="nutri-team-role">專業領域</div>
+            <ul class="nutri-team-list">
+              <li><i class="fa-solid fa-feather-pointed"></i>銀髮族肌少症預防</li>
+              <li><i class="fa-solid fa-heart"></i>吞嚥與質地調整飲食</li>
+              <li><i class="fa-solid fa-star-of-life"></i>社區營養衛教推廣</li>
+            </ul>
+            <a href="#nutritionTopicsSection" class="nutri-team-link">
+              了解更多 <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 區塊六：課程方案說明（#s08 左 DL 清單＋右圖） ==================== -->
+  <section id="s08" class="nutri-plan-section py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+
+        <!-- 左側：Bootstrap Description List -->
+        <div class="col-lg-7 nutri-scroll-anim" data-anim="animate__fadeInLeft">
+          <dl class="row nutri-plan-dl mb-0">
+            <dt class="col-sm-4 nutri-plan-dt">課程方案介紹</dt>
+            <dd class="col-sm-8 nutri-plan-dd">
+              針對外食族、自煮族與忙碌上班族設計的系統化營養食養課程，從認識食材開始建立穩定飲食習慣。
+            </dd>
+
+            <dt class="col-sm-4 nutri-plan-dt">方案內容</dt>
+            <dd class="col-sm-8 nutri-plan-dd">
+              <p class="mb-2">包含全身食物地圖解析、高飽足三餐搭配法則與日常營養標示判讀。</p>
+              <p class="mb-0">提供實際餐盒與便利商店組合範例，下課就能直接應用在每日三餐。</p>
+            </dd>
+
+            <dt class="col-sm-4 nutri-plan-dt">方案費用</dt>
+            <dd class="col-sm-8 nutri-plan-dd">
+              單人報名 NT$ 4,980 元（含完整數位講義與課後飲食回饋）。
+            </dd>
+
+            <dt class="col-sm-4 nutri-plan-dt text-truncate" title="上課形式與時間彈性安排">
+              上課形式與時間彈性安排
+            </dt>
+            <dd class="col-sm-8 nutri-plan-dd">
+              提供實體小班互動與線上同步課程，可依平日晚上或週末時段自由選擇。
+            </dd>
+
+            <dt class="col-sm-4 nutri-plan-dt">進階陪伴服務</dt>
+            <dd class="col-sm-8 nutri-plan-dd">
+              <dl class="row nutri-plan-nested-dl mb-0">
+                <dt class="col-sm-5 nutri-plan-nested-dt">一對一餐盤健檢</dt>
+                <dd class="col-sm-7 nutri-plan-nested-dd">
+                  由營養師檢視近期三餐紀錄，給予個人化份量與食材替換建議。
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+        </div>
+
+        <!-- 右側：課程／講座示意圖 -->
+        <div class="col-lg-5 nutri-scroll-anim" data-anim="animate__fadeInRight">
+          <div class="nutri-plan-img-box">
+            <img src="R.png" alt="課程方案說明示意圖" class="nutri-plan-img">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 區塊七：進階課程方案區塊（#s09） ==================== -->
+  <section id="s09" class="nutri-course-pro-section py-5">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+
+        <!-- 左側：課程明細與價格卡 -->
+        <div class="col-lg-7 nutri-scroll-anim" data-anim="animate__fadeInUp">
+          <div class="nutri-course-pro-card">
+            <h2 class="nutri-course-pro-title">
+              <i class="fa-solid fa-seedling me-2"></i>營養食養與健康餐盤實戰班
+            </h2>
+
+            <dl class="row nutri-course-pro-dl mb-4">
+              <dt class="col-sm-3"><i class="fa-solid fa-star me-1"></i>課程特色</dt>
+              <dd class="col-sm-9">結合原型食材搭配、高飽足餐盤設計與日常實作演練，培養看得懂營養標示與穩定飲食的能力。</dd>
+
+              <dt class="col-sm-3"><i class="fa-solid fa-users me-1"></i>適合對象</dt>
+              <dd class="col-sm-9">外食族、想調整體態或作息的人，以及想把營養知識融入日常三餐的學習者。</dd>
+
+              <dt class="col-sm-3"><i class="fa-solid fa-list-check me-1"></i>方案內容</dt>
+              <dd class="col-sm-9">
+                <ul class="nutri-course-pro-list mb-0">
+                  <li>全身食物地圖與日常食材挑選</li>
+                  <li>10 大高飽足感餐點組合與份量抓法</li>
+                  <li>好眠與情緒舒壓飲食搭配原則</li>
+                  <li>外食族超商與便當聰明點餐攻略</li>
+                </ul>
+              </dd>
+
+              <dt class="col-sm-3"><i class="fa-solid fa-clock me-1"></i>課程時數</dt>
+              <dd class="col-sm-9">24 小時完整主題課程與實作解析</dd>
+
+              <dt class="col-sm-3"><i class="fa-solid fa-chalkboard-user me-1"></i>教學方式</dt>
+              <dd class="col-sm-9">重點觀念講解、餐盤案例拆解與課後飲食紀錄回饋。</dd>
+
+              <dt class="col-sm-3"><i class="fa-solid fa-book-open me-1"></i>學習資源</dt>
+              <dd class="col-sm-9">
+                <div class="row g-2">
+                  <div class="col-4 fw-bold">數位講義</div>
+                  <div class="col-8">完整課程簡報與食材對照表</div>
+                  <div class="col-4 fw-bold">菜單諮詢</div>
+                  <div class="col-8">常見外食組合與調整建議</div>
+                  <div class="col-4 fw-bold">進度陪伴</div>
+                  <div class="col-8">階段回顧與習慣養成提醒</div>
+                </div>
+              </dd>
+            </dl>
+
+            <div class="nutri-course-price-box d-flex flex-wrap align-items-center justify-content-between gap-3">
+              <div>
+                <div class="fw-bold">完整方案優惠價</div>
+                <small class="text-muted">原價 NT$ 6,800 元</small>
+                <div class="nutri-course-price-num">NT$ 4,980 <span>元</span></div>
+              </div>
+              <a href="#s09-contact" class="nutri-course-cta-btn">
+                <i class="fa-solid fa-user-plus me-2"></i>立即預約諮詢
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：課程形象圖＋深色漸層遮罩與標語 -->
+        <div class="col-lg-5 nutri-scroll-anim" data-anim="animate__fadeInUp">
+          <div class="nutri-course-visual-box" style="background-image: url('OIP_2.webp');">
+            <div class="nutri-course-visual-overlay"></div>
+            <div class="nutri-course-visual-content">
+              <div class="nutri-course-visual-sub">EAT WELL, LIVE BRIGHT</div>
+              <h3 class="nutri-course-visual-heading">食養成就健康<br>飲食開創日常</h3>
+              <p class="nutri-course-visual-desc mb-0">從每一口原型食材開始，建立舒服長久的健康節奏。</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 區塊八：互動衛教速查區塊 ==================== -->
+  <section id="nutritionTopicsSection" class="nutri-topics-section py-5">
+    <div class="container nutri-scroll-anim" data-anim="animate__fadeInUp">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold" style="color: #3b0764;">衛教重點互動速查</h2>
+        <p class="text-muted mb-0">點選下方主題，快速查看日常飲食搭配重點</p>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="nutriTopicTabs">
+        <button type="button" class="btn rounded-pill px-4 fw-bold text-white" style="background:#7e22ce;" data-topic="brain">護腦・堅果</button>
+        <button type="button" class="btn rounded-pill px-4 fw-bold btn-outline-secondary" data-topic="eye">護眼・蕃薯</button>
+        <button type="button" class="btn rounded-pill px-4 fw-bold btn-outline-secondary" data-topic="heart">護心・黃豆</button>
+        <button type="button" class="btn rounded-pill px-4 fw-bold btn-outline-secondary" data-topic="mood">好眠舒壓・穀豆奶</button>
+        <button type="button" class="btn rounded-pill px-4 fw-bold btn-outline-secondary" data-topic="satiety">高飽足・燕麥魚蛋</button>
+      </div>
+
+      <div class="mx-auto p-4 bg-white rounded-4 shadow-sm" style="max-width: 760px; border: 1px solid #edd9fa;" id="nutriTopicPanel">
+        <h3 class="h5 fw-bold mb-2" style="color: #7e22ce;" id="nutriTopicTitle">護腦・堅果</h3>
+        <p class="mb-0 text-secondary" id="nutriTopicDesc">
+          無調味綜合堅果含有不飽和脂肪酸與維生素 E，建議每天約一湯匙（約 7～10 克），避免過量熱量負擔。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 區塊九：地圖與課程諮詢區塊 ==================== -->
+  <section id="s09-contact" class="py-5">
+    <div class="container py-4">
+      <div class="row g-4 align-items-center">
+
+        <!-- 左側：Google 地圖 -->
+        <div class="col-md-6 nutri-scroll-anim" data-anim="animate__fadeInLeft">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4328.776868047391!2d120.61008126462119!3d24.16987568815514!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34693e048d342aa9%3A0x2b6f18a6783fa3b!2z5Yue5YUv6Yoo5Yue5YqB55m85bGV572y5Lit5b2w5Yig572y77yI6Ie65Lit6IG36KiT5bGA77yJ!5e0!3m2!1szh-TW!2stw!4v1796023213454!5m2!1szh-TW!2stw"
+            width="100%"
+            height="450"
+            style="border:0; border-radius: 16px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <!-- 右側：課程諮詢表單 -->
+        <div class="col-md-6 nutri-scroll-anim" data-anim="animate__fadeInRight">
+          <div class="p-4 nutri-consult-card">
+            <div class="h4 fw-bold text-center my-3 nutri-consult-title">課程諮詢</div>
+
+            <div class="mb-3">
+              <label for="s09-username" class="form-label">姓名</label>
+              <input type="text" id="s09-username" class="form-control" placeholder="請輸入您的稱呼">
+            </div>
+
+            <div class="mb-3">
+              <label for="s09-num" class="form-label">人數</label>
+              <input type="number" min="1" max="50" id="s09-num" class="form-control" value="1">
+            </div>
+
+            <div class="mb-3">
+              <select name="course_type" id="s09-course" class="form-select form-select-lg">
+                <option value="" selected disabled>---請選擇課程---</option>
+                <option value="一對一營養諮詢">一對一營養諮詢</option>
+                <option value="外食與健康餐盤實戰">外食與健康餐盤實戰</option>
+                <option value="體態與代謝飲食規劃">體態與代謝飲食規劃</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <select name="time_slot" id="s09-time" class="form-select form-select-lg text-center">
+                <option value="" selected disabled>---請選擇方便聯繫時段---</option>
+                <option value="平日白天">平日白天</option>
+                <option value="平日晚上">平日晚上</option>
+                <option value="週末時段">週末時段</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="s09-select-city" class="form-label">上課／諮詢地區</label>
+              <select name="city" id="s09-select-city" class="form-select form-select-lg text-center">
+                <option value="" selected disabled>---請選擇上課縣市---</option>
+                <option value="線上諮詢">線上諮詢</option>
+                <option value="臺北市">臺北市</option>
+                <option value="新北市">新北市</option>
+                <option value="基隆市">基隆市</option>
+                <option value="桃園市">桃園市</option>
+                <option value="新竹市">新竹市</option>
+                <option value="新竹縣">新竹縣</option>
+                <option value="苗栗縣">苗栗縣</option>
+                <option value="臺中市">臺中市</option>
+                <option value="彰化縣">彰化縣</option>
+                <option value="南投縣">南投縣</option>
+                <option value="雲林縣">雲林縣</option>
+                <option value="嘉義市">嘉義市</option>
+                <option value="嘉義縣">嘉義縣</option>
+                <option value="臺南市">臺南市</option>
+                <option value="高雄市">高雄市</option>
+                <option value="屏東縣">屏東縣</option>
+                <option value="宜蘭縣">宜蘭縣</option>
+                <option value="花蓮縣">花蓮縣</option>
+                <option value="臺東縣">臺東縣</option>
+                <option value="澎湖縣">澎湖縣</option>
+                <option value="金門縣">金門縣</option>
+                <option value="連江縣">連江縣</option>
+              </select>
+            </div>
+
+            <div class="d-grid mt-4">
+              <button type="button" class="btn btn-lg text-white fw-bold nutri-consult-btn">
+                送出諮詢預約
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 區塊十：徵才區塊（#s10-careers 加入我們・課程規劃經理）  -->
+  <section id="s10-careers" class="nutri-career-section py-5">
+    <div class="nutri-career-bg" style="background-image: url('OIP_2.webp');"></div>
+    <div class="nutri-career-overlay"></div>
+
+    <div class="container position-relative py-3" style="z-index: 2;">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="nutri-career-card p-4 p-md-5 nutri-scroll-anim" data-anim="animate__zoomIn">
+            <div class="text-center mb-4">
+              <span class="nutri-career-badge">
+                <i class="fa-solid fa-briefcase me-2"></i>JOIN OUR TEAM・加入我們
+              </span>
+              <h2 class="nutri-career-title mt-2">誠徵｜課程規劃經理（數名）</h2>
+              <p class="nutri-career-subtitle mb-0">
+                把專業營養與日常食養轉化為有溫度、好上手的課程，陪更多人吃出健康與好氣色。
+              </p>
+            </div>
+
+            <div class="row g-4">
+              <!-- 左欄：職缺、薪資與工作內容 -->
+              <div class="col-md-6">
+                <div class="nutri-career-box h-100">
+                  <h3 class="h5 fw-bold mb-3" style="color: #7e22ce;">
+                    <i class="fa-solid fa-clipboard-list me-2"></i>招募人數、薪資與工作內容
+                  </h3>
+                  <ul class="nutri-career-list mb-0">
+                    <li><strong>招募人數：</strong>課程規劃經理數名</li>
+                    <li><strong>薪資待遇：</strong>月薪 NT$ 42,000 ～ 58,000 元（依經歷核薪，另視課程成效提供獎金）</li>
+                    <li><strong>課程規劃：</strong>規劃營養食養、高飽足餐盤與日常衛教課程大綱與學習節奏</li>
+                    <li><strong>教材與案例：</strong>與營養師團隊協作，整理講義、外食／自煮實戰案例與課後指引</li>
+                    <li><strong>進度與優化：</strong>統籌開課排程、蒐集學員回饋並持續迭代課程品質</li>
+                    <li><strong>跨界協作：</strong>配合講座、品牌活動與衛教專欄進行課程企劃與推廣</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 右欄：學經歷與背景圖規定 -->
+              <div class="col-md-6">
+                <div class="nutri-career-box h-100">
+                  <h3 class="h5 fw-bold mb-3" style="color: #be185d;">
+                    <i class="fa-solid fa-user-graduate me-2"></i>學經歷條件與背景圖規定
+                  </h3>
+                  <ul class="nutri-career-list mb-0">
+                    <li><strong>學歷背景：</strong>大專／大學以上畢，營養、食品、公衛、教育或企劃相關科系佳</li>
+                    <li><strong>工作經歷：</strong>具課程規劃、教學企劃、教育訓練或內容專案經驗者優先</li>
+                    <li><strong>能力特質：</strong>細心有條理、善於跨團隊溝通，能把專業知識寫得淺顯易懂</li>
+                    <!-- <li><strong>背景圖尺寸：</strong>建議橫式高清圖（寬 1400px 以上），避免過大檔案影響載入</li>
+                    <li><strong>背景圖色調與構圖：</strong>搭配深紫桃漸層遮罩，主體宜留白或偏側，確保文字清晰</li>
+                    <li><strong>背景圖版權：</strong>須使用合法授權或自製圖片，無浮水印與侵權風險</li> -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center mt-4 pt-2">
+              <a href="#s09-contact" class="nutri-hero-btn nutri-btn-whole">
+                <i class="fa-solid fa-paper-plane me-2"></i>立即聯繫我們應徵／洽詢
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 區塊十一：友站連結區塊（#s11-links） ==================== -->
+  <section id="s11-links" class="nutri-links-section py-5">
+    <div class="container">
+      <div class="text-center mb-4 nutri-scroll-anim" data-anim="animate__fadeInUp">
+        <span class="nutri-links-badge">
+          <i class="fa-solid fa-link me-2"></i>PARTNER SITES・友站連結
+        </span>
+        <h2 class="nutri-links-heading mt-2">推薦食養與健康資源友站</h2>
+        <p class="nutri-links-sub mb-0">精選實用營養資訊、飲食查詢與生活健康平台，陪你輕鬆掌握每天的營養大小事</p>
+      </div>
+
+      <div class="row g-3 g-md-4">
+        <!-- 友站 1 -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="https://www.hpa.gov.tw/" target="_blank" rel="noopener noreferrer" class="nutri-link-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-link-icon nutri-icon-purple">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <div class="nutri-link-body">
+              <h3 class="nutri-link-title">衛福部國民健康署</h3>
+              <p class="nutri-link-desc">我的餐盤、每日飲食指南與全齡營養衛教官方資源</p>
+            </div>
+            <span class="nutri-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+        </div>
+
+        <!-- 友站 2 -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="https://consumer.fda.gov.tw/Food/TFND.aspx" target="_blank" rel="noopener noreferrer" class="nutri-link-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-link-icon nutri-icon-peach">
+              <i class="fa-solid fa-database"></i>
+            </div>
+            <div class="nutri-link-body">
+              <h3 class="nutri-link-title">食品營養成分資料庫</h3>
+              <p class="nutri-link-desc">查詢各類食材熱量、蛋白質、膳食纖維與微營養素</p>
+            </div>
+            <span class="nutri-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+        </div>
+
+        <!-- 友站 3 -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="#nutritionHeroSection" class="nutri-link-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-link-icon nutri-icon-orchid">
+              <i class="fa-solid fa-shield-heart"></i>
+            </div>
+            <div class="nutri-link-body">
+              <h3 class="nutri-link-title">食安迷思大闖關</h3>
+              <p class="nutri-link-desc">互動式日常食安、食材保存與生活常識趣味測驗</p>
+            </div>
+            <span class="nutri-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+        </div>
+
+        <!-- 友站 4 -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="#s08" class="nutri-link-card nutri-scroll-anim" data-anim="animate__fadeInUp">
+            <div class="nutri-link-icon nutri-icon-rose">
+              <i class="fa-solid fa-bowl-rice"></i>
+            </div>
+            <div class="nutri-link-body">
+              <h3 class="nutri-link-title">外食高飽足搭配誌</h3>
+              <p class="nutri-link-desc">超商、便當與自煮餐盤比例實戰筆記與專欄分享</p>
+            </div>
+            <span class="nutri-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="nutri-site-footer py-4 text-center">
+    <div class="container">
+      <p class="mb-0">營養師日常食養誌・用天然原型食材照顧每一天的身心健康</p>
+    </div>
+  </footer>
+
+  <!-- 回到頂部按鈕 -->
+  <button type="button" id="nutriBackToTop" class="btn text-white rounded-circle shadow"
+    style="position: fixed; right: 24px; bottom: 24px; width: 46px; height: 46px; z-index: 999; background: linear-gradient(135deg, #9333ea, #db2777); display: none;"
+    aria-label="回到頂部">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap 5 JS & Counter-Up2 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/counterup2@2.0.2/dist/index.js"></script>
+  <script>
+    // 1. Counter-Up2 數據跳動
+    const counterUp = window.counterUp.default || window.counterUp;
+
+    const callback = (entries) => {
+      entries.forEach((entry) => {
+        const el = entry.target;
+        if (entry.isIntersecting && !el.classList.contains("is-visible")) {
+          const decimals = parseInt(el.getAttribute("data-decimals"), 10) || 0;
+          counterUp(el, {
+            duration: 2000,
+            delay: 16,
+            decimal: decimals
+          });
+          el.classList.add("is-visible");
+        }
+      });
+    };
+
+    const IO = new IntersectionObserver(callback, {
+      threshold: 0.3
+    });
+
+    document.querySelectorAll(".counter").forEach((el) => {
+      IO.observe(el);
+    });
+
+    // 2. Animate.css 捲動進場偵測
+    const animObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const animClass = el.getAttribute("data-anim") || "animate__fadeInUp";
+          el.classList.add("animate__animated", animClass);
+          observer.unobserve(el);
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    document.querySelectorAll(".nutri-scroll-anim").forEach((el) => {
+      animObserver.observe(el);
+    });
+
+    // 3. 衛教主題互動切換
+    const nutriTopics = {
+      brain: {
+        title: "護腦・堅果",
+        desc: "無調味綜合堅果含有不飽和脂肪酸與維生素 E，建議每天約一湯匙（約 7～10 克），避免過量熱量負擔。"
+      },
+      eye: {
+        title: "護眼・蕃薯",
+        desc: "富含 β-胡蘿蔔素（可在體內轉化為維生素 A）與膳食纖維，適合作為主食替換部分精緻澱粉。"
+      },
+      heart: {
+        title: "護心・黃豆",
+        desc: "黃豆及毛豆、無糖豆漿提供優質植物性蛋白與大豆異黃酮，有助於日常心血管與代謝保健。"
+      },
+      mood: {
+        title: "好眠舒壓・穀豆奶",
+        desc: "全穀雜糧、豆製品、乳製品與蛋類富含色胺酸、維生素 B 群與鈣鎂，晚餐適量搭配有助身心放鬆。"
+      },
+      satiety: {
+        title: "高飽足・燕麥魚蛋",
+        desc: "結合優質蛋白（魚類、雞蛋）與水溶性膳食纖維（燕麥、蔬果），能延緩胃排空、提升飽足感並減少嘴饞。"
+      }
+    };
+
+    document.querySelectorAll("#nutriTopicTabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-topic");
+        const item = nutriTopics[key];
+        if (!item) return;
+
+        document.querySelectorAll("#nutriTopicTabs button").forEach((b) => {
+          b.style.background = "";
+          b.classList.remove("text-white");
+          b.classList.add("btn-outline-secondary");
+        });
+        btn.classList.remove("btn-outline-secondary");
+        btn.classList.add("text-white");
+        btn.style.background = "#7e22ce";
+
+        document.getElementById("nutriTopicTitle").textContent = item.title;
+        document.getElementById("nutriTopicDesc").textContent = item.desc;
+      });
+    });
+
+    // 4. 諮詢表單送出提示
+    const consultBtn = document.querySelector(".nutri-consult-btn");
+    if (consultBtn) {
+      consultBtn.addEventListener("click", () => {
+        const name = document.getElementById("s09-username")?.value.trim() || "貴賓";
+        const course = document.getElementById("s09-course")?.value || "尚未選擇課程";
+        const time = document.getElementById("s09-time")?.value || "尚未選擇時段";
+        const city = document.getElementById("s09-select-city")?.value || "尚未選擇地區";
+        alert(`感謝 ${name}！已收到您的諮詢預約：\\n課程：${course}\\n時段：${time}\\n地區：${city}`);
+      });
+    }
+
+    // 5. 回到頂部按鈕
+    const backToTopBtn = document.getElementById("nutriBackToTop");
+    window.addEventListener("scroll", () => {
+      if (!backToTopBtn) return;
+      backToTopBtn.style.display = window.scrollY > 350 ? "block" : "none";
+    });
+    backToTopBtn?.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
+
+
